@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import * as client from "./client";
 import { FaTrash } from "react-icons/fa6";
