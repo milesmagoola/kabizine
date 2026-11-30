@@ -27,6 +27,12 @@ export default function Signup() {
       totalActivity: "",
     });
     router.push("/account/profile");
+
+    /*const signup = async () => {
+      const current = await client.signup(user);
+      setCurrentUser(current);
+      router.push("/account/profile");
+    };*/
   };
 
   return (
