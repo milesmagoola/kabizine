@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "issue1",
+    "title": "ISSUE 1",
+    "subtitle": "GENDER",
+    "medium": "zine",
+    "synopsis": "Black Trans/Women making waves in the USAmerican music industry.",
+    "cover": "/images/issue1-cover.png",
+    "pages": [
+      { "image": "/images/issue1-cover.png", "caption": "Cover page ipsum dolor sit amet, consectetur adipiscing elit, sed do." },
+      { "image": "/images/issue1-page1.png", "caption": "Page 1 ipsum dolor sit amet." }
+    ]
+  },
+  {
+    "_id": "issue0",
+    "title": "ISSUE 0",
+    "subtitle": "",
+    "medium": "zine",
+    "synopsis": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit...",
+    "cover": "/images/issue0-cover.png",
+    "pages": [{ "image": "/images/issue0-cover.png", "caption": "Cover page." }]
+  },
+  {
+    "_id": "issue2",
+    "title": "ISSUE 2",
+    "subtitle": "CHARITY",
+    "medium": "zine",
+    "synopsis": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor...",
+    "cover": "/images/issue2-cover.png",
+    "pages": [{ "image": "/images/issue2-cover.png", "caption": "Cover page." }]
+  }
+]

@@ -1,0 +1,5 @@
+//json
+[
+  { "_id": "c1", "name": "Character One", "backstory": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", "community": "Black femme", "image": "" },
+  { "_id": "c2", "name": "Character Two", "backstory": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", "community": "Black trans", "image": "" }
+]

@@ -1,0 +1,6 @@
+[
+  { "_id": "d1", "campaignId": "f1", "userId": "u1", "name": "MK Magoola", "amount": 50, "date": "2026-04-01" },
+  { "_id": "d2", "campaignId": "f1", "userId": "u2", "name": "Pete Thangtaveekool", "amount": 25, "date": "2026-04-02" },
+  { "_id": "d3", "campaignId": "f1", "userId": "u3", "name": "Kelsey Hammel", "amount": 20, "date": "2026-04-03" },
+  { "_id": "d4", "campaignId": "f1", "userId": null, "name": "Anonymous", "amount": 10, "date": "2026-04-04" }
+]
