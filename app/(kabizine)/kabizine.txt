@@ -1,0 +1,135 @@
+/*css*/
+/* ---------- style guide colors ---------- */
+#kz-kabizine {
+  --pink: #ffd6e0;
+  --orange: #f66b26;
+  --dark: #2b0003;
+  --maroon: #450a12;
+  --peach: #ffc599;
+  --mint: #bfe8e3;
+  --olive: #343820;
+  --cream: #fcffe6;
+
+  font-family: var(--font-albert-sans), sans-serif;
+  font-weight: 300;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.4;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+#kz-kabizine * { box-sizing: border-box; }
+body { margin: 0; }
+#kz-kabizine a { color: inherit; }
+#kz-main { flex: 1; padding: 0 40px 60px; max-width: 1100px; width: 100%; margin: 0 auto; }
+
+/* ---------- type ---------- */
+.kz-big-title { font-weight: 800; font-size: clamp(3rem, 12vw, 8rem); line-height: 1; margin: 40px 0 24px; }
+.kz-serif { font-family: var(--font-eb-garamond), serif; font-weight: 400; }
+.kz-center { text-align: center; }
+#kz-kabizine h1, #kz-kabizine h2, #kz-kabizine h3, #kz-kabizine h4 { font-weight: 700; }
+.kz-error { color: #b00020; }
+
+/* ---------- inputs + buttons ---------- */
+#kz-kabizine input, #kz-kabizine textarea, #kz-kabizine select {
+  font: inherit; padding: 12px; border: 1px solid var(--dark); border-radius: 6px; background: white; color: var(--dark);
+}
+#kz-kabizine button, .kz-button {
+  font: inherit; cursor: pointer; background: white; color: var(--dark);
+  border: 1px solid var(--dark); border-radius: 6px; padding: 6px 14px; text-decoration: none; display: inline-block;
+}
+.kz-arrow, .kz-icon-button { background: var(--maroon) !important; color: white !important; font-size: 1.2rem; }
+
+/* ---------- header + menu ---------- */
+#kz-navbar { background: var(--orange); height: 52px; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; position: relative; }
+#kz-navbar .kz-logo img { height: 64px; margin-top: 12px; }
+#kz-menu-button { background: none !important; border: none !important; color: white !important; font-size: 1.8rem; }
+#kz-menu { position: absolute; top: 52px; right: 0; z-index: 10; background: var(--orange); display: flex; flex-direction: column; gap: 12px; padding: 20px 28px; }
+#kz-menu a { color: white !important; text-decoration: none; }
+
+/* ---------- footer ---------- */
+#kz-footer { background: var(--orange); color: white; display: flex; justify-content: space-between; gap: 24px; padding: 40px; flex-wrap: wrap; }
+#kz-footer .kz-logo-big img { width: 380px; max-width: 100%; }
+#kz-footer a { color: white !important; text-decoration: none; }
+#kz-footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 300px; }
+.kz-footer-links { display: flex; flex-direction: column; align-items: flex-end; }
+#kz-newsletter-email { width: 100%; }
+#kz-newsletter-submit { align-self: flex-start; }
+
+/* ---------- tabs + panel (about, profile, story) ---------- */
+.kz-tabs { display: flex; gap: 4px; }
+.kz-tab { flex: 1; background: none !important; border: none !important; font-weight: 700 !important; text-transform: uppercase; padding: 10px; }
+.kz-tab-active { background: var(--dark) !important; color: white !important; border-radius: 14px 14px 0 0 !important; }
+.kz-tab-panel { position: relative; background: white; border: 2px solid var(--dark); padding: 12px 16px 24px; min-height: 280px; }
+.kz-about-columns > div { max-width: 55%; }
+.kz-polaroid-corner { position: absolute; right: 30px; bottom: -120px; width: 280px; }
+#kz-about, #kz-profile, #kz-story { padding-bottom: 140px; }
+
+/* ---------- polaroid ---------- */
+.kz-polaroid { background: white; border: 1px solid var(--dark); padding: 14px; }
+.kz-polaroid img, .kz-polaroid-empty { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #d9d9d9; display: block; }
+.kz-polaroid p { margin: 10px 0 0; }
+
+/* ---------- modal ---------- */
+.kz-modal { position: fixed; inset: 0; z-index: 50; background: var(--cream); padding: 40px; overflow: auto; }
+.kz-modal-dark { background: #1e1e1e; color: var(--cream); }
+.kz-close { position: absolute; top: 20px; right: 20px; border: 3px solid var(--orange) !important; color: var(--orange) !important; background: none !important; font-size: 1.6rem; text-decoration: none; padding: 0 10px; }
+.kz-modal-dark .kz-close { border-color: var(--cream) !important; color: var(--cream) !important; }
+.kz-donation-modal { display: flex; gap: 60px; flex-wrap: wrap; align-items: center; max-width: 800px; margin: 60px auto; }
+.kz-donation-modal > div:first-child { flex: 1; min-width: 220px; }
+.kz-donation-modal .kz-polaroid { color: var(--dark); width: 280px; }
+
+/* ---------- forms (login, add product, settings) ---------- */
+.kz-form { display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: 260px; }
+.kz-form-columns { display: flex; gap: 40px; flex-wrap: wrap; }
+.kz-form-columns textarea { flex: 1; min-width: 260px; min-height: 240px; }
+.kz-form-divided { border-left: 3px solid var(--orange); padding-left: 40px; }
+#kz-login { position: relative; padding-top: 20px; }
+
+/* ---------- home ---------- */
+.kz-home-side-text { margin: 40px 0 0 auto; max-width: 300px; text-align: justify; }
+.kz-home-title { margin: 0; }
+.kz-home-title span { color: var(--orange); font-size: 1.5rem; } /* TODO: replace [logo] with the real logo image */
+.kz-home-intro { max-width: 300px; text-align: justify; }
+#kz-previews { display: flex; height: 480px; margin-top: 40px; border: 2px solid var(--dark); }
+.kz-preview { flex: 1; transition: flex 0.3s; overflow: hidden; border-right: 1px solid var(--dark); }
+.kz-preview h4 { margin: 0; padding: 8px; }
+.kz-preview-box { background: var(--mint); height: 100%; padding: 16px; display: none; }
+.kz-preview-open { flex: 2; }
+.kz-preview-open .kz-preview-box { display: block; }
+#kz-home-dynamic { margin-top: 40px; }
+
+/* ---------- cards (library, fundraiser, search) ---------- */
+.kz-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; margin: 24px 0; }
+.kz-card { display: flex; justify-content: space-between; gap: 12px; padding: 20px; border-radius: 16px; text-decoration: none; }
+.kz-card img { width: 120px; transform: rotate(6deg); align-self: center; }
+.kz-card-mint { background: var(--mint); }
+.kz-card-pink { background: var(--pink); }
+.kz-card-green { background: #cdd68f; margin-top: 24px; }
+.kz-filters { display: flex; gap: 12px; margin: 16px 0; }
+
+/* ---------- fundraiser ---------- */
+.kz-fundraiser-top { display: flex; gap: 40px; flex-wrap: wrap; }
+.kz-fundraiser-top > div:first-child { flex: 2; min-width: 280px; }
+.kz-donate-card { flex: 1; min-width: 280px; background: var(--mint); border: 1px solid var(--dark); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.kz-progress { width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(var(--orange) var(--percent), white 0); display: grid; place-items: center; }
+.kz-progress span { background: var(--mint); border-radius: 50%; width: 60px; height: 60px; display: grid; place-items: center; font-weight: 700; }
+.kz-donor-list { list-style: none; padding: 0; text-align: right; opacity: 0.7; }
+.kz-garden-title { font-size: 3rem; }
+
+/* ---------- garden ---------- */
+.kz-garden { display: flex; flex-wrap: wrap; gap: 6px; padding: 30px 0; min-height: 300px; }
+.kz-flower { background: none !important; border: none !important; font-size: 2.2rem; color: #888 !important; padding: 0 !important; }
+.kz-flower:hover, .kz-flower-match { color: var(--orange) !important; transform: scale(1.4); }
+
+/* ---------- reader ---------- */
+.kz-reader-page { display: block; margin: 0 auto; max-width: 100%; max-height: 70vh; }
+.kz-reader-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; gap: 16px; }
+
+/* ---------- profile ---------- */
+.kz-badges { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+.kz-badge { width: 120px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.kz-badge-icon { width: 60px; height: 60px; border-radius: 50%; }
+.kz-badge-locked { opacity: 0.3; }
+.kz-canvas { border: 1px solid var(--dark); background: #d9d9d9; max-width: 100%; }

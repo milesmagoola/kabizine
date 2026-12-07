@@ -31,7 +31,8 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     "app/labs/lab4/url-encoding/path-params/[a]/[b]/[c]/page",
-    "../webdev-server/Lab5/PathParameters.ts"
+    "../webdev-server/Lab5/PathParameters.ts",
+    "app/(kabizine)/home/page.tsx"
   ],
   "exclude": ["node_modules"]
 }
