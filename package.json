@@ -1,7 +1,7 @@
 {
-  "name": "webdev-server",
+  "name": "kabizine-server",
   "version": "1.0.0",
-  "description": "Node.js HTTP Web server for the Kambaz application",
+  "description": "Node.js HTTP Web server for the KABIZINE application",
   "keywords": [
     "Node",
     "REST",
@@ -10,14 +10,7 @@
     "Web",
     "Development"
   ],
-  "homepage": "https://github.com/milesmagoola/webdev-server#readme",
-  "bugs": {
-    "url": "https://github.com/milesmagoola/webdev-server/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/milesmagoola/webdev-server.git"
-  },
+  "homepage": "",
   "license": "ISC",
   "author": "MK Magoola",
   "type": "module",
@@ -29,11 +22,14 @@
   },
   "dependencies": {
     "express": "^5.3.0",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.15",
+    "cors": "^2.8.6",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.7",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "@types/cors": "^2.8.19"
   }
 }

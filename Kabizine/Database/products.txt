@@ -1,0 +1,6 @@
+[
+  { "_id": "p1", "title": "KABIZINE Issue 02", "details": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor...", "driveLink": "", "cost": 10, "image": "/images/issue2-cover.png", "campaignId": "f1", "friend": false },
+  { "_id": "p2", "title": "KABIZINE Issue 01", "details": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit...", "driveLink": "", "cost": 8, "image": "/images/issue1-cover.png", "campaignId": "f1", "friend": false },
+  { "_id": "p3", "title": "KABIZINE Issue 00", "details": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit...", "driveLink": "", "cost": 5, "image": "/images/issue0-cover.png", "campaignId": "f1", "friend": false },
+  { "_id": "p4", "title": "Friend product", "details": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit...", "driveLink": "", "cost": 6, "image": "", "campaignId": "f1", "friend": true }
+]

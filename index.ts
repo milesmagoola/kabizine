@@ -1,9 +1,15 @@
 import express from "express";
 import cors from "cors";
-import db from "./Kambaz/Database";
-import UserRoutes from "./Kambaz/Users/routes";
+import db from "./Kabizine/Database";
+import UserRoutes from "./Kabizine/Users/routes";
+import IssueRoutes from "./Kabizine/Issues/routes";
+import FundraiserRoutes from "./Kabizine/Fundraisers/routes";
+import ProductRoutes from "./Kabizine/Products/routes";
 const app = express();
 app.use(cors());
 app.use(express.json());
 UserRoutes(app, db);
+IssueRoutes(app, db);
+FundraiserRoutes(app, db);
+ProductRoutes(app, db);
 app.listen(process.env.PORT || 4000);

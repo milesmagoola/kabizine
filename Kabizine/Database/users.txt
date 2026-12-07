@@ -1,0 +1,35 @@
+[
+  {
+    "_id": "u1",
+    "username": "kabilito",
+    "password": "kabi123",
+    "role": "ADMIN",
+    "favoriteColor": "#F66B26",
+    "favoriteImage": "",
+    "joined": "2026-01-01",
+    "badges": ["COMPASSION", "CREATIVITY", "INTUITION", "BOLDNESS", "LITERACY", "ENERGY"],
+    "causes": ["f1"]
+  },
+  {
+    "_id": "u2",
+    "username": "pete",
+    "password": "pete123",
+    "role": "CREATIVE",
+    "favoriteColor": "#BFE8E3",
+    "favoriteImage": "",
+    "joined": "2026-02-10",
+    "badges": ["COMPASSION", "LITERACY"],
+    "causes": ["f1"]
+  },
+  {
+    "_id": "u3",
+    "username": "kelsey",
+    "password": "kelsey123",
+    "role": "FRIEND",
+    "favoriteColor": "#FFD6E0",
+    "favoriteImage": "",
+    "joined": "2026-03-05",
+    "badges": ["ENERGY"],
+    "causes": []
+  }
+]
