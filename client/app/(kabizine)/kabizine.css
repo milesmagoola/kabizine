@@ -77,8 +77,8 @@ body {
   background: white;
   color: var(--dark);
   border: 1px solid var(--dark);
-  border-radius: 6px;
-  padding: 6px 14px;
+  border-radius: 2px;
+  padding: 6px 10px;
   text-decoration: none;
   display: inline-block;
 }
