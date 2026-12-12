@@ -20,7 +20,7 @@ export default function Theatre() {
   return (
     <div id="kz-theatre">
       <h1 className="kz-big-title">THEATRE</h1>
-      {/* TODO: embed the full animation */}
+      {/* bookmarked- short film mockup */}
       <div className="kz-polaroid-empty" style={{ height: 300 }} />
     </div>
   );

@@ -5,7 +5,7 @@
     "password": "kabi123",
     "role": "ADMIN",
     "favoriteColor": "#F66B26",
-    "favoriteImage": "",
+    "favoriteImage": "https://64.media.tumblr.com/37dc66bef73f1c65e5570530d513710b/8a23299898f31af7-04/s2048x3072/b0f6ab71e7fa8d5f65914bd7c7ff03391a2fbe6d.jpg",
     "joined": "2026-01-01",
     "badges": [
       "COMPASSION",
@@ -15,7 +15,10 @@
       "LITERACY",
       "ENERGY"
     ],
-    "causes": ["Fundraiser for LGBTQ+ Refugees in South Sudan"]
+    "causes": [
+      "Fundraiser for LGBTQ+ Refugees in South Sudan",
+      "Test Fundraiser for Issue 02"
+    ]
   },
   {
     "_id": "u2",
@@ -23,7 +26,7 @@
     "password": "pete123",
     "role": "CREATIVE",
     "favoriteColor": "#BFE8E3",
-    "favoriteImage": "",
+    "favoriteImage": "https://64.media.tumblr.com/897ac5054a0af48234587930bc52370c/03519a33b3f0c9d0-c7/s1280x1920/985f1b1cf2da5b969a7678c9393e4ddfd8654d6d.jpg",
     "joined": "2026-02-10",
     "badges": ["COMPASSION", "LITERACY"],
     "causes": ["Fundraiser for LGBTQ+ Refugees in South Sudan"]
@@ -34,7 +37,7 @@
     "password": "kelsey123",
     "role": "FRIEND",
     "favoriteColor": "#FFD6E0",
-    "favoriteImage": "",
+    "favoriteImage": "https://64.media.tumblr.com/0a787710bca4a1c09a401c3947e83509/976f930c7c786942-25/s1280x1920/b0d6809f60aed3cf6dde6340ec0d4b6a79041bf9.pnj",
     "joined": "2026-03-05",
     "badges": ["ENERGY"],
     "causes": []

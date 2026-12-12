@@ -39,7 +39,11 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
   const [donations, setDonations] = useState<any[]>([]);
   const [causes, setCauses] = useState<any[]>([]);
   const [tab, setTab] = useState("me");
-  const [settings, setSettings] = useState({ username: "", password: "" });
+  const [settings, setSettings] = useState({
+    username: "",
+    password: "",
+    favoriteImage: "",
+  });
 
   const isMine = !profileId || profileId === currentUser?._id;
 
@@ -49,7 +53,11 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
       const u = isMine ? currentUser : await client.findUserById(profileId!);
       if (!u) return;
       setUser(u);
-      setSettings({ username: u.username, password: "" });
+      setSettings({
+        username: u.username,
+        password: "",
+        favoriteImage: u.favoriteImage || "",
+      });
       setDonations(await client.findDonations({ userId: u._id }));
       setCauses(
         await Promise.all(
@@ -61,10 +69,25 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
   }, [loaded, currentUser, profileId, isMine]);
 
   const save = async () => {
-    const updates: any = { _id: user._id, username: settings.username };
+    const updates: any = {
+      _id: user._id,
+      username: settings.username,
+      favoriteImage: settings.favoriteImage.trim(),
+    };
     if (settings.password) updates.password = settings.password;
-    setCurrentUser(await client.updateUser(updates));
+    try {
+      setError("");
+      setCurrentUser(await client.updateUser(updates));
+    } catch (e: any) {
+      if (e?.response?.status === 401) {
+        setCurrentUser(null);
+        setError("Your session expired. Please log in again.");
+      } else {
+        setError("Couldn't save your changes.");
+      }
+    }
   };
+  const [error, setError] = useState("");
   const signout = async () => {
     await client.signout();
     setCurrentUser(null);
@@ -183,6 +206,16 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
                   setSettings({ ...settings, password: e.target.value })
                 }
               />
+              <label>Photo (image address)</label>
+              <input
+                type="url"
+                placeholder="https://..."
+                value={settings.favoriteImage}
+                onChange={(e) =>
+                  setSettings({ ...settings, favoriteImage: e.target.value })
+                }
+              />
+              {error && <p role="alert">{error}</p>}
               <button onClick={save}>Save</button>
               <button onClick={signout}>Sign out</button>
             </div>

@@ -1,5 +1,34 @@
 import type { Express, Request, Response } from "express";
+import crypto from "node:crypto";
 import UsersDao from "./dao";
+
+// stateless signed cookie
+const SECRET = process.env.SESSION_SECRET || "kabizine-dev-secret";
+const COOKIE = "kz_session";
+const PROD = process.env.NODE_ENV === "production";
+const sign = (id: string) =>
+  crypto.createHmac("sha256", SECRET).update(id).digest("hex");
+const readSessionId = (req: Request): string | null => {
+  const raw = (req.headers.cookie || "")
+    .split(";")
+    .map((c) => c.trim())
+    .find((c) => c.startsWith(`${COOKIE}=`));
+  if (!raw) return null;
+  const [id, sig] = decodeURIComponent(raw.slice(COOKIE.length + 1)).split(".");
+  if (!id || !sig) return null;
+  const expected = sign(id);
+  return sig.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))
+    ? id
+    : null;
+};
+const setSession = (res: Response, id: string) =>
+  res.cookie(COOKIE, `${id}.${sign(id)}`, {
+    httpOnly: true,
+    sameSite: PROD ? "none" : "lax",
+    secure: PROD,
+    maxAge: 1000 * 60 * 60 * 24 * 30,
+  });
 
 const INVITE_CODE = process.env.INVITE_CODE || "kabilito";
 
@@ -11,15 +40,19 @@ const withoutPassword = (user: any) => {
 
 export default function UserRoutes(app: Express, db: any) {
   const dao = UsersDao(db);
-  let currentUser: any = null;
+  const getCurrentUser = (req: Request) => {
+    const id = readSessionId(req);
+    return id ? dao.findUserById(id) : null;
+  };
 
   const signin = (req: Request, res: Response) => {
     const { username, password } = req.body;
-    currentUser = dao.findUserByCredentials(username, password);
+    const currentUser = dao.findUserByCredentials(username, password);
     if (!currentUser) {
       res.status(401).json({ message: "Wrong username or password" });
       return;
     }
+    setSession(res, currentUser._id);
     res.json(withoutPassword(currentUser));
   };
 
@@ -36,7 +69,7 @@ export default function UserRoutes(app: Express, db: any) {
     }
     const role =
       inviteCode && inviteCode === INVITE_CODE ? "CREATIVE" : "FRIEND";
-    currentUser = dao.createUser({
+    const currentUser = dao.createUser({
       username,
       password,
       role,
@@ -46,15 +79,17 @@ export default function UserRoutes(app: Express, db: any) {
       badges: [],
       causes: [],
     });
+    setSession(res, currentUser._id);
     res.json(withoutPassword(currentUser));
   };
 
   const signout = (req: Request, res: Response) => {
-    currentUser = null;
+    res.clearCookie(COOKIE, { sameSite: PROD ? "none" : "lax", secure: PROD });
     res.sendStatus(200);
   };
 
   const profile = (req: Request, res: Response) => {
+    const currentUser = getCurrentUser(req);
     if (!currentUser) {
       res.sendStatus(401);
       return;
@@ -73,16 +108,29 @@ export default function UserRoutes(app: Express, db: any) {
 
   const updateUser = (req: Request, res: Response) => {
     const userId = req.params.userId as string;
-    if (!currentUser || currentUser._id !== userId) {
+    const currentUser = getCurrentUser(req);
+    if (!currentUser) {
+      res.status(401).json({ message: "Please log in again" });
+      return;
+    }
+    if (currentUser._id !== userId) {
       res.sendStatus(403);
       return;
     }
-    const { role, _id, ...updates } = req.body;
-    currentUser = dao.updateUser(userId, updates);
-    res.json(withoutPassword(currentUser));
+    const { role, _id, joined, badges, causes, ...updates } = req.body;
+    if (
+      typeof updates.favoriteImage === "string" &&
+      updates.favoriteImage.startsWith("data:") &&
+      !/^data:image\/(png|jpe?g|gif|webp);base64,/.test(updates.favoriteImage)
+    ) {
+      res.status(400).json({ message: "Unsupported image type" });
+      return;
+    }
+    res.json(withoutPassword(dao.updateUser(userId, updates)));
   };
 
   const home = (req: Request, res: Response) => {
+    const currentUser = getCurrentUser(req);
     const byDate = (a: any, b: any) => b.date.localeCompare(a.date);
     const donations = [...db.donations].sort(byDate);
     res.json({

@@ -7,7 +7,7 @@ import * as client from "../../client";
 
 export default function Reader() {
   const { issueId } = useParams<{ issueId: string }>();
-  const [issue, setIssue] = useState<any>(null);
+  const [issue, setIssue] = useState<typeof issue | null>(null);
   const [page, setPage] = useState(0);
 
   useEffect(() => {

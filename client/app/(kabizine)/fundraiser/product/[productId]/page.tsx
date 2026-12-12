@@ -7,7 +7,7 @@ import * as client from "../../../client";
 
 export default function ProductDetails() {
   const { productId } = useParams<{ productId: string }>();
-  const [product, setProduct] = useState<any>(null);
+  const [product, setProduct] = useState<typeof product | null>(null);
 
   useEffect(() => {
     client.findProductById(productId).then(setProduct);
@@ -18,12 +18,19 @@ export default function ProductDetails() {
     <div id="kz-product">
       <h1 className="kz-big-title">{product.title}</h1>
       {product.image && (
-        <img src={product.image} alt={product.title} style={{ maxWidth: 300 }} />
+        <img
+          src={product.image}
+          alt={product.title}
+          style={{ maxWidth: 300 }}
+        />
       )}
       <p>{product.details}</p>
       <h3>${product.cost}</h3>
-      {/* TODO: hook up Givebutter checkout */}
-      <Link className="kz-button" href={`/fundraiser/confirmation?product=${product._id}`}>
+      {/* bookmarked- givebutter checkout */}
+      <Link
+        className="kz-button"
+        href={`/fundraiser/confirmation?product=${product._id}`}
+      >
         Buy
       </Link>
     </div>

@@ -6,7 +6,9 @@ export default function ProductRoutes(app: Express, db: any) {
     res.json(db.products);
   };
   const findProductById = (req: Request, res: Response) => {
-    const product = db.products.find((p: any) => p._id === req.params.productId);
+    const product = db.products.find(
+      (p: any) => p._id === req.params.productId,
+    );
     if (!product) {
       res.sendStatus(404);
       return;
@@ -14,7 +16,7 @@ export default function ProductRoutes(app: Express, db: any) {
     res.json(product);
   };
   const createProduct = (req: Request, res: Response) => {
-    // TODO: only let ADMIN users add products (check the logged in user)
+    // bookmarked- admin & creative being able to add products
     const product = { friend: false, ...req.body, _id: uuidv4() };
     db.products.push(product);
     res.json(product);
