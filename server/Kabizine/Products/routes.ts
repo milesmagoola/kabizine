@@ -15,7 +15,7 @@ export default function ProductRoutes(app: Express, db: any) {
   };
   const createProduct = (req: Request, res: Response) => {
     // TODO: only let ADMIN users add products (check the logged in user)
-    const product = { campaignId: "f1", friend: false, ...req.body, _id: uuidv4() };
+    const product = { friend: false, ...req.body, _id: uuidv4() };
     db.products.push(product);
     res.json(product);
   };

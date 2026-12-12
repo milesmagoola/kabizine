@@ -8,8 +8,7 @@ import Garden from "../village/Garden";
 import AddProductModal from "./AddProductModal";
 import * as client from "../client";
 
-// TODO: paste the real Givebutter donate link
-const DONATE_LINK = "https://givebutter.com";
+const DONATE_LINK = "https://givebutter.com/lgbtqsouthsudan";
 
 export default function Fundraiser() {
   const { currentUser } = useAccountContext();
@@ -19,7 +18,7 @@ export default function Fundraiser() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    client.findFundraiserById("f1").then((f) => {
+    client.findCurrentFundraiser().then((f) => {
       setFundraiser(f);
       setProducts(f.products);
     });
@@ -46,23 +45,40 @@ export default function Fundraiser() {
         </div>
 
         <div className="kz-donate-card">
-          <div className="kz-progress" style={{ ["--percent" as any]: `${percent}%` }}>
+          <div
+            className="kz-progress"
+            style={{ ["--percent" as any]: `${percent}%` }}
+          >
             <span>{percent}%</span>
           </div>
-          <h3>${fundraiser.raised} raised<br />of ${fundraiser.goal}</h3>
+          <h3>
+            ${fundraiser.raised} raised
+            <br />
+            of ${fundraiser.goal}
+          </h3>
           <p>
-            Donate directly through the &quot;Donate now&quot; button or buy any of the
-            KABIZINE and FRIENDS OF KABIZINE digital zines, all of which donate 100%
-            of their profits to this fundraiser.
+            Donate directly through the &quot;Donate now&quot; button or buy any
+            of the KABIZINE and FRIENDS OF KABIZINE digital zines, all of which
+            donate 100% of their profits to this fundraiser.
           </p>
-          <a className="kz-button" href={DONATE_LINK} target="_blank" rel="noreferrer">Donate now</a>
-          <button className="kz-button" onClick={() => navigator.clipboard.writeText(window.location.href)}>
+          <a
+            className="kz-button"
+            href={DONATE_LINK}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Donate now
+          </a>
+          <button
+            className="kz-button"
+            onClick={() => navigator.clipboard.writeText(window.location.href)}
+          >
             Share
           </button>
           <ul className="kz-donor-list">
             {donations.map((d: any) => (
               <li key={d._id}>
-                {d.userId ? `Donation from ${d.name}` : "Anonymous Donation"}
+                {d.name ? `Donation from ${d.name}` : "Anonymous Donation"}
               </li>
             ))}
           </ul>
@@ -74,8 +90,15 @@ export default function Fundraiser() {
         <div className="kz-card kz-card-green">
           <div>
             <h3>{featured.title}</h3>
-            <p><em>{featured.details}</em></p>
-            <Link className="kz-button" href={`/fundraiser/product/${featured._id}`}>Learn more</Link>
+            <p>
+              <em>{featured.details}</em>
+            </p>
+            <Link
+              className="kz-button"
+              href={`/fundraiser/product/${featured._id}`}
+            >
+              Learn more
+            </Link>
           </div>
           <img src={featured.image} alt={featured.title} />
         </div>
@@ -84,11 +107,20 @@ export default function Fundraiser() {
       {/* other products: mint / pink alternating */}
       <div className="kz-card-grid">
         {others.map((p, i) => (
-          <div key={p._id} className={i % 2 === 0 ? "kz-card kz-card-mint" : "kz-card kz-card-pink"}>
+          <div
+            key={p._id}
+            className={
+              i % 2 === 0 ? "kz-card kz-card-mint" : "kz-card kz-card-pink"
+            }
+          >
             <div>
               <h3>{p.title}</h3>
-              <p><em>{p.details}</em></p>
-              <Link className="kz-button" href={`/fundraiser/product/${p._id}`}>Learn more</Link>
+              <p>
+                <em>{p.details}</em>
+              </p>
+              <Link className="kz-button" href={`/fundraiser/product/${p._id}`}>
+                Learn more
+              </Link>
             </div>
             <img src={p.image} alt={p.title} />
           </div>
@@ -97,7 +129,11 @@ export default function Fundraiser() {
 
       {/* only admins see the add product button */}
       {currentUser?.role === "ADMIN" && (
-        <button className="kz-icon-button" aria-label="add product" onClick={() => setShowAdd(true)}>
+        <button
+          className="kz-icon-button"
+          aria-label="add product"
+          onClick={() => setShowAdd(true)}
+        >
           <FaRegPlusSquare />
         </button>
       )}
@@ -109,7 +145,10 @@ export default function Fundraiser() {
       )}
 
       <h2 className="kz-big-title kz-garden-title">Giving Flowers</h2>
-      <p>Donate to watch our garden grow! Search to spot your contribution or a friend&apos;s.</p>
+      <p>
+        Donate to watch our garden grow! Search to spot your contribution or a
+        friend&apos;s.
+      </p>
       <input
         placeholder="givebutter name or username"
         value={search}

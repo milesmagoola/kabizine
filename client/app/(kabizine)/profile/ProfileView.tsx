@@ -36,7 +36,7 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
       setUser(u);
       setSettings({ username: u.username, password: "" });
       setDonations(await client.findDonations({ userId: u._id }));
-      setCauses(await Promise.all(u.causes.map((id: string) => client.findFundraiserById(id))));
+      setCauses(await Promise.all(u.causes.map((title: string) => client.findFundraiserByTitle(title))));
     };
     load();
   }, [loaded, currentUser, profileId, isMine]);

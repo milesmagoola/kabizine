@@ -1,4 +1,0 @@
-[
-  { "id": "f1", "title": "CHARITY", "description": "KABIZINE Issue 02 is dedicated to CHARITY. Lorem ipsum dolor sit amet, consectetur adipiscing elit.", "goal": 1000, "raised": 900, "current": true },
-  { "id": "f0", "title": "Past Fundraiser", "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", "goal": 500, "raised": 500, "current": false }
-]

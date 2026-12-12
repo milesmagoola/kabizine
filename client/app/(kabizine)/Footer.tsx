@@ -1,4 +1,5 @@
 "use client";
+// finished!
 
 import Link from "next/link";
 import { useState } from "react";
@@ -28,8 +29,11 @@ export default function Footer() {
         </nav>
         <nav className="kz-footer-links">
           <Link href="/about?tab=privacy">PRIVACY POLICY</Link>
-          {/* TODO: real portfolio link */}
-          <a href="https://example.com" target="_blank" rel="noreferrer">
+          <a
+            href="https://miles-kabilito.framer.website"
+            target="_blank"
+            rel="noreferrer"
+          >
             PORTFOLIO
           </a>
         </nav>

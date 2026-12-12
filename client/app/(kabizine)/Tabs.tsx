@@ -5,7 +5,7 @@ export default function Tabs({
   active,
   onChange,
 }: {
-  tabs: { id: string; label: string; description: string }[];
+  tabs: { id: string; label: string; description?: string }[];
   active: string;
   onChange: (id: string) => void;
 }) {

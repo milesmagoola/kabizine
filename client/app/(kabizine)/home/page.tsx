@@ -1,9 +1,11 @@
 "use client";
+// updated!
 
 //import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAccountContext } from "../AccountContext";
 import * as client from "../client";
+import Logo from "../Logo";
 
 const Previews = [
   {
@@ -55,9 +57,7 @@ export default function Home() {
           activism a lil fun. Come as you are!
         </p>
       )}
-      <h1 className="kz-big-title kz-home-title">
-        KABI<span>[logo]</span>ZINE
-      </h1>
+      <img src="/images/Kabizine_Wordmark_Temp.png" alt="KABILITO NT! logo" />
       <p className="kz-home-side-text-2">
         Learn more about perspectives, issues, and stories relevant to the Black
         LGBTQ+ community, support Black creatives and our allies, and take
