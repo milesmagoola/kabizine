@@ -1,10 +1,8 @@
 import type { Express, Request, Response } from "express";
 import UsersDao from "./dao";
 
-// the secret invite code Black creatives need to get the CREATIVE role
 const INVITE_CODE = process.env.INVITE_CODE || "kabilito";
 
-// never send the password to the browser
 const withoutPassword = (user: any) => {
   if (!user) return null;
   const { password, ...rest } = user;
@@ -36,8 +34,8 @@ export default function UserRoutes(app: Express, db: any) {
       res.status(400).json({ message: "Username already in use" });
       return;
     }
-    // role: CREATIVE with the right invite code, otherwise FRIEND
-    const role = inviteCode && inviteCode === INVITE_CODE ? "CREATIVE" : "FRIEND";
+    const role =
+      inviteCode && inviteCode === INVITE_CODE ? "CREATIVE" : "FRIEND";
     currentUser = dao.createUser({
       username,
       password,
@@ -64,7 +62,6 @@ export default function UserRoutes(app: Express, db: any) {
     res.json(withoutPassword(currentUser));
   };
 
-  // someone else's profile: same as the user but no password
   const findUserById = (req: Request, res: Response) => {
     const user = dao.findUserById(req.params.userId as string);
     if (!user) {
@@ -80,13 +77,11 @@ export default function UserRoutes(app: Express, db: any) {
       res.sendStatus(403);
       return;
     }
-    // role can't be changed from here
     const { role, _id, ...updates } = req.body;
     currentUser = dao.updateUser(userId, updates);
     res.json(withoutPassword(currentUser));
   };
 
-  // generic home page content: latest of everything, plus the user's own latest
   const home = (req: Request, res: Response) => {
     const byDate = (a: any, b: any) => b.date.localeCompare(a.date);
     const donations = [...db.donations].sort(byDate);
@@ -101,8 +96,11 @@ export default function UserRoutes(app: Express, db: any) {
   };
 
   const subscribe = (req: Request, res: Response) => {
-    // TODO: save the email somewhere (or connect to a newsletter service)
-    res.json({ message: "Thanks for subscribing!", email: req.body.email });
+    // bookmarked- save the email somewhere
+    res.json({
+      message: "Thank you for subscribing to the KABIZINE newsletter!",
+      email: req.body.email,
+    });
   };
 
   app.post("/api/users/signin", signin);

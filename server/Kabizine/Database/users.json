@@ -7,7 +7,14 @@
     "favoriteColor": "#F66B26",
     "favoriteImage": "",
     "joined": "2026-01-01",
-    "badges": ["COMPASSION", "CREATIVITY", "INTUITION", "BOLDNESS", "LITERACY", "ENERGY"],
+    "badges": [
+      "COMPASSION",
+      "CREATIVITY",
+      "INTUITION",
+      "BOLDNESS",
+      "LITERACY",
+      "ENERGY"
+    ],
     "causes": ["Fundraiser for LGBTQ+ Refugees in South Sudan"]
   },
   {

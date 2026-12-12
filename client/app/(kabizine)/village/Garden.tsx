@@ -6,7 +6,6 @@ import Modal from "../Modal";
 import Polaroid from "../Polaroid";
 import * as client from "../client";
 
-// One flower per donation. Search to highlight a donor, click a flower to meet them.
 export default function Garden({ search = "" }: { search?: string }) {
   const [donations, setDonations] = useState<any[]>([]);
   const [selected, setSelected] = useState<any>(null);
@@ -18,7 +17,8 @@ export default function Garden({ search = "" }: { search?: string }) {
   return (
     <div className="kz-garden">
       {donations.map((d) => {
-        const match = search && d.name.toLowerCase().includes(search.toLowerCase());
+        const match =
+          search && d.name.toLowerCase().includes(search.toLowerCase());
         return (
           <button
             key={d._id}
@@ -40,7 +40,9 @@ export default function Garden({ search = "" }: { search?: string }) {
                 information. Ut enim ad minim veniam, quis nostrud exercitation.
               </p>
               {selected.userId && (
-                <Link href={`/profile/${selected.userId}`}>Visit their profile</Link>
+                <Link href={`/profile/${selected.userId}`}>
+                  Visit their profile
+                </Link>
               )}
             </div>
             <Polaroid caption={`meet ${selected.name}`} tilt={-6} />

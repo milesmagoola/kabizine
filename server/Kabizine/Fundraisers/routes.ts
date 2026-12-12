@@ -12,7 +12,8 @@ const FUNDRAISER_TITLE =
 const toFundraiser = (c: any) => ({
   id: String(c.id),
   title: c.title,
-  description: c.description,
+  // the Givebutter subtitle is used as the fundraiser's description
+  description: c.subtitle || c.description || "",
   goal: Number(c.goal) || 0,
   raised: Number(c.raised) || 0,
   current: c.status === "active",

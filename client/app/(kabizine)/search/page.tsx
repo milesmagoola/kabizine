@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Link from "next/link";
@@ -5,7 +6,6 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import * as client from "../client";
 
-// /search -> empty form, /search?criteria=abc -> results from the remote API
 function SearchContent() {
   const router = useRouter();
   const criteria = useSearchParams().get("criteria");
@@ -24,9 +24,13 @@ function SearchContent() {
           placeholder="search fundraisers"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && router.push(`/search?criteria=${text}`)}
+          onKeyDown={(e) =>
+            e.key === "Enter" && router.push(`/search?criteria=${text}`)
+          }
         />
-        <button onClick={() => router.push(`/search?criteria=${text}`)}>search</button>
+        <button onClick={() => router.push(`/search?criteria=${text}`)}>
+          search
+        </button>
       </div>
       <div className="kz-card-grid">
         {results.map((f) => (
@@ -34,8 +38,12 @@ function SearchContent() {
             <div>
               <h3>{f.title}</h3>
               <p>{f.description}</p>
-              <p>${f.raised} of ${f.goal}</p>
-              <Link className="kz-button" href={`/details/${f.id}`}>Details</Link>
+              <p>
+                ${f.raised} of ${f.goal}
+              </p>
+              <Link className="kz-button" href={`/details/${f.id}`}>
+                Details
+              </Link>
             </div>
           </div>
         ))}

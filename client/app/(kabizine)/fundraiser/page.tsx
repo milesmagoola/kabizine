@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FaRegPlusSquare } from "react-icons/fa";
 import { useAccountContext } from "../AccountContext";
-import Garden from "../village/Garden";
+//import Garden from "../village/Garden";
 import AddProductModal from "./AddProductModal";
 import * as client from "../client";
 
@@ -15,7 +16,7 @@ export default function Fundraiser() {
   const [fundraiser, setFundraiser] = useState<any>(null);
   const [products, setProducts] = useState<any[]>([]);
   const [showAdd, setShowAdd] = useState(false);
-  const [search, setSearch] = useState("");
+  //const [search, setSearch] = useState("");
 
   useEffect(() => {
     client.findCurrentFundraiser().then((f) => {
@@ -100,11 +101,11 @@ export default function Fundraiser() {
               Learn more
             </Link>
           </div>
-          <img src={featured.image} alt={featured.title} />
+          {featured.image && <img src={featured.image} alt={featured.title} />}
         </div>
       )}
 
-      {/* other products: mint / pink alternating */}
+      {/* other products */}
       <div className="kz-card-grid">
         {others.map((p, i) => (
           <div
@@ -122,12 +123,11 @@ export default function Fundraiser() {
                 Learn more
               </Link>
             </div>
-            <img src={p.image} alt={p.title} />
+            {p.image && <img src={p.image} alt={p.title} />}
           </div>
         ))}
       </div>
 
-      {/* only admins see the add product button */}
       {currentUser?.role === "ADMIN" && (
         <button
           className="kz-icon-button"
@@ -144,7 +144,7 @@ export default function Fundraiser() {
         />
       )}
 
-      <h2 className="kz-big-title kz-garden-title">Giving Flowers</h2>
+      {/*<h2 className="kz-big-title kz-garden-title">Giving Flowers</h2>
       <p>
         Donate to watch our garden grow! Search to spot your contribution or a
         friend&apos;s.
@@ -154,7 +154,7 @@ export default function Fundraiser() {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
-      <Garden search={search} />
+      <Garden search={search} />*/}
     </div>
   );
 }

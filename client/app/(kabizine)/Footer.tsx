@@ -25,7 +25,7 @@ export default function Footer() {
           <Link href="/about">ABOUT</Link>
           <Link href="/kabizine">KABIZINE</Link>
           <Link href="/fundraiser">FUNDRAISER</Link>
-          <Link href="/village">VILLAGE</Link>
+          {/*<Link href="/village">VILLAGE</Link>*/}
         </nav>
         <nav className="kz-footer-links">
           <Link href="/about?tab=privacy">PRIVACY POLICY</Link>

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from "axios";
 
 const HTTP_SERVER =
@@ -8,7 +9,7 @@ const ISSUES_API = `${HTTP_SERVER}/api/issues`;
 const FUNDRAISERS_API = `${HTTP_SERVER}/api/fundraisers`;
 const PRODUCTS_API = `${HTTP_SERVER}/api/products`;
 
-// ---- accounts
+// accounts
 export const signin = async (credentials: any) =>
   (await axios.post(`${USERS_API}/signin`, credentials)).data;
 export const signup = async (user: any) =>
@@ -22,13 +23,13 @@ export const findUserById = async (userId: string) =>
 export const updateUser = async (user: any) =>
   (await axios.put(`${USERS_API}/${user._id}`, user)).data;
 
-// ---- home + newsletter
+// home & newsletter
 export const fetchHome = async () =>
   (await axios.get(`${HTTP_SERVER}/api/home`)).data;
 export const subscribe = async (email: string) =>
   (await axios.post(`${HTTP_SERVER}/api/newsletter`, { email })).data;
 
-// ---- library
+// library
 export const findIssues = async (params: any = {}) =>
   (await axios.get(ISSUES_API, { params })).data;
 export const findIssueById = async (issueId: string) =>
@@ -36,7 +37,7 @@ export const findIssueById = async (issueId: string) =>
 export const findCharacters = async () =>
   (await axios.get(`${HTTP_SERVER}/api/characters`)).data;
 
-// ---- fundraisers
+// fundraisers
 export const searchFundraisers = async (criteria: string) =>
   (await axios.get(`${FUNDRAISERS_API}/search`, { params: { criteria } })).data;
 export const findFundraiserById = async (id: string) =>
@@ -49,7 +50,7 @@ export const findFundraiserByTitle = async (title: string) =>
 export const findDonations = async (params: any = {}) =>
   (await axios.get(`${HTTP_SERVER}/api/donations`, { params })).data;
 
-// ---- products
+// products
 export const findProducts = async () => (await axios.get(PRODUCTS_API)).data;
 export const findProductById = async (productId: string) =>
   (await axios.get(`${PRODUCTS_API}/${productId}`)).data;

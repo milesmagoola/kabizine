@@ -7,26 +7,82 @@
     "synopsis": "Black Trans/Women making waves in the USAmerican music industry.",
     "cover": "/images/issue1-cover.png",
     "pages": [
-      { "image": "/images/issue1-cover.png", "caption": "Cover page ipsum dolor sit amet, consectetur adipiscing elit, sed do." },
-      { "image": "/images/issue1-page1.png", "caption": "Page 1 ipsum dolor sit amet." }
+      { "image": "/images/issue1-cover.png", "caption": "Cover page." },
+      {
+        "image": "/images/issue1/spread-1.png",
+        "caption": "Page 1."
+      },
+      {
+        "image": "/images/issue1/spread-2.png",
+        "caption": "Page 2."
+      },
+      {
+        "image": "/images/issue1/spread-3.png",
+        "caption": "Page 3."
+      },
+      {
+        "image": "/images/issue1/spread-4.png",
+        "caption": "Page 4."
+      },
+      {
+        "image": "/images/issue1/spread-5.png",
+        "caption": "Page 5."
+      },
+      {
+        "image": "/images/issue1/spread-6.png",
+        "caption": "Page 6."
+      },
+      {
+        "image": "/images/issue1/spread-7.png",
+        "caption": "Page 7."
+      }
     ]
   },
   {
     "_id": "issue0",
     "title": "ISSUE 0",
-    "subtitle": "",
+    "subtitle": "MVP",
     "medium": "zine",
-    "synopsis": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit...",
+    "synopsis": "This is the first issue of KABIZINE, made as an MVP for the STUDIO KABILITO concept in December 2025.",
     "cover": "/images/issue0-cover.png",
-    "pages": [{ "image": "/images/issue0-cover.png", "caption": "Cover page." }]
+    "pages": [
+      { "image": "/images/issue0-cover.png", "caption": "Cover page." },
+      { "image": "/images/issue0/physical-04.png", "caption": "Page 1." },
+      { "image": "/images/issue0/physical-05.png", "caption": "Page 2." },
+      { "image": "/images/issue0/physical-06.png", "caption": "Page 3." },
+      { "image": "/images/issue0/physical-07.png", "caption": "Page 4." },
+      { "image": "/images/issue0/physical-08.png", "caption": "Page 5." },
+      { "image": "/images/issue0/physical-09.png", "caption": "Page 6." },
+      { "image": "/images/issue0/physical-10.png", "caption": "Page 7." },
+      { "image": "/images/issue0/physical-11.png", "caption": "Page 8." },
+      { "image": "/images/issue0/physical-12.png", "caption": "Page 9." },
+      { "image": "/images/issue0/physical-13.png", "caption": "Page 10." },
+      { "image": "/images/issue0/physical-14.png", "caption": "Page 11." },
+      { "image": "/images/issue0/physical-15.png", "caption": "Page 12." },
+      { "image": "/images/issue0/physical-16.png", "caption": "Page 13." },
+      { "image": "/images/issue0/physical-17.png", "caption": "Page 14." },
+      { "image": "/images/issue0/physical-18.png", "caption": "Page 15." },
+      { "image": "/images/issue0/physical-19.png", "caption": "Page 16." },
+      { "image": "/images/issue0/physical-20.png", "caption": "Page 17." },
+      { "image": "/images/issue0/physical-21.png", "caption": "Page 18." },
+      { "image": "/images/issue0/physical-22.png", "caption": "Page 19." },
+      { "image": "/images/issue0/physical-23.png", "caption": "Page 20." },
+      { "image": "/images/issue0/physical-24.png", "caption": "Page 21." },
+      { "image": "/images/issue0/physical-25.png", "caption": "Page 22." },
+      { "image": "/images/issue0/physical-26.png", "caption": "Page 23." },
+      { "image": "/images/issue0/physical-27.png", "caption": "Page 24." },
+      { "image": "/images/issue0/physical-28.png", "caption": "Page 25." },
+      { "image": "/images/issue0/physical-29.png", "caption": "Page 26." },
+      { "image": "/images/issue0/physical-30.png", "caption": "Sources." }
+    ]
   },
   {
     "_id": "issue2",
     "title": "ISSUE 2",
-    "subtitle": "CHARITY",
+    "subtitle": "AFRO",
     "medium": "zine",
-    "synopsis": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor...",
-    "cover": "/images/issue2-cover.png",
-    "pages": [{ "image": "/images/issue2-cover.png", "caption": "Cover page." }]
+    "synopsis": "This is the second issue of KABIZINE, to be completed in Spring 2027.",
+    "cover": "/images/issue1-cover.png",
+    "pages": [{ "image": "/images/issue1-cover.png", "caption": "Cover page." }]
   }
 ]

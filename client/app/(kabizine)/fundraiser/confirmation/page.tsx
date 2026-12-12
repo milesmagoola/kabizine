@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-// TODO: show the real purchased product + updated fundraiser total
 export default function Confirmation() {
   return (
     <div id="kz-confirmation">

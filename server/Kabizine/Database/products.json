@@ -1,6 +1,38 @@
 [
-  { "_id": "p1", "title": "KABIZINE Issue 02", "details": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor...", "driveLink": "", "cost": 10, "image": "/images/issue2-cover.png", "friend": false },
-  { "_id": "p2", "title": "KABIZINE Issue 01", "details": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit...", "driveLink": "", "cost": 8, "image": "/images/issue1-cover.png", "friend": false },
-  { "_id": "p3", "title": "KABIZINE Issue 00", "details": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit...", "driveLink": "", "cost": 5, "image": "/images/issue0-cover.png", "friend": false },
-  { "_id": "p4", "title": "Friend product", "details": "Synopsis lorem ipsum dolor sit amet, consectetur adipiscing elit...", "driveLink": "", "cost": 6, "image": "", "friend": true }
+  {
+    "_id": "p1",
+    "title": "KABIZINE Issue 02",
+    "details": "This is the second issue of KABIZINE, to be completed in Spring 2027.",
+    "driveLink": "https://drive.google.com/file/d/1XRV2l22fqclW9wFrOOHBHvZcW7tqsLH_/view?usp=sharing",
+    "cost": 10,
+    "image": "/images/issue1-cover.png",
+    "friend": false
+  },
+  {
+    "_id": "p2",
+    "title": "KABIZINE Issue 01",
+    "details": "This is the second issue of KABIZINE, made in Spring 2026. It features a variety of articles and stories made by and for the Black LGBTQ+ community.",
+    "driveLink": "https://drive.google.com/file/d/1XRV2l22fqclW9wFrOOHBHvZcW7tqsLH_/view?usp=sharing",
+    "cost": 8,
+    "image": "/images/issue1-cover.png",
+    "friend": false
+  },
+  {
+    "_id": "p3",
+    "title": "KABIZINE Issue 00",
+    "details": "This is the first issue of KABIZINE, made as an MVP for the STUDIO KABILITO concept in December 2025.",
+    "driveLink": "https://drive.google.com/file/d/1eX05PEwd1bXCBio7cutcLKH03k2Xxw7Z/view?usp=sharing",
+    "cost": 5,
+    "image": "/images/issue0-cover.jpeg",
+    "friend": false
+  },
+  {
+    "_id": "p4",
+    "title": "Friend product",
+    "details": "Check out this product that was made by a friend of the KABIZINE team! It is a great way to support our friends and their work.",
+    "driveLink": "https://drive.google.com/file/d/1eX05PEwd1bXCBio7cutcLKH03k2Xxw7Z/view?usp=sharing",
+    "cost": 6,
+    "image": "/images/friend-cover.png",
+    "friend": true
+  }
 ]

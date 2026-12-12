@@ -26,7 +26,7 @@ export default function NavBar() {
           <Link href="/about">ABOUT</Link>
           <Link href="/kabizine">KABIZINE</Link>
           <Link href="/fundraiser">FUNDRAISER</Link>
-          <Link href="/village">VILLAGE</Link>
+          {/*<Link href="/village">VILLAGE</Link>*/}
           <Link href="/search">SEARCH</Link>
           {currentUser ? (
             <Link href="/profile">PROFILE ({currentUser.username})</Link>

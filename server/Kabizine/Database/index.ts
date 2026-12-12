@@ -1,4 +1,3 @@
-//ts
 import users from "./users.json";
 import issues from "./issues.json";
 import products from "./products.json";

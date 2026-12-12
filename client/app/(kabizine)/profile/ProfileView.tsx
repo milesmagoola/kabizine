@@ -9,15 +9,30 @@ import Polaroid from "../Polaroid";
 import * as client from "../client";
 
 const BADGES = [
-  { id: "COMPASSION", text: "Signed 3 petitions" },
-  { id: "CREATIVITY", text: "Made something physically" },
-  { id: "INTUITION", text: "Wrote down your hopes for a better future" },
-  { id: "BOLDNESS", text: "Joined a protest" },
-  { id: "LITERACY", text: "Facilitated a conversation" },
-  { id: "ENERGY", text: "Called your representatives" },
+  { id: "COMPASSION", text: "Signed 3 petitions", image: "/images/Icon5.png" },
+  {
+    id: "CREATIVITY",
+    text: "Made something physically",
+    image: "/images/Icon7.png",
+  },
+  {
+    id: "INTUITION",
+    text: "Wrote down your hopes for a better future",
+    image: "/images/Icon6.png",
+  },
+  { id: "BOLDNESS", text: "Joined a protest", image: "/images/Icon4.png" },
+  {
+    id: "LITERACY",
+    text: "Facilitated a conversation",
+    image: "/images/Icon3.png",
+  },
+  {
+    id: "ENERGY",
+    text: "Called your representatives",
+    image: "/images/Icon2.png",
+  },
 ];
 
-// profileId missing = show the logged in user (with settings)
 export default function ProfileView({ profileId }: { profileId?: string }) {
   const { currentUser, setCurrentUser, loaded } = useAccountContext();
   const [user, setUser] = useState<any>(null);
@@ -55,7 +70,7 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
     setCurrentUser(null);
   };
 
-  if (!loaded) return <p>Loading...</p>;
+  if (!loaded) return <p>Loading...!</p>;
   if (!user) {
     return (
       <div id="kz-profile">
@@ -111,9 +126,9 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
                 <h3>
                   <Link href={`/details/${c.id}`}>{c.title}</Link>
                 </h3>
-                <p>
+                {/*<p>
                   <em>{c.description}</em>
-                </p>
+                </p>*/}
               </div>
             ))}
             <div className="kz-polaroid-corner">
@@ -121,9 +136,11 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
                 image={user.favoriteImage}
                 caption={
                   <>
-                    {isMine ? "It's you!" : user.username}
-                    <br />
-                    <Link href="/village">VISIT THE GARDEN</Link>
+                    {isMine
+                      ? "It's you! Thank you for being here."
+                      : user.username}
+                    {/*<br />
+                    <Link href="/village">VISIT THE GARDEN</Link>*/}
                   </>
                 }
               />
@@ -142,7 +159,7 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
             {isMine && donations.length > 0 && (
               <p>
                 There&apos;s somebody{" "}
-                <Link href="/fundraiser/arg">missing</Link>, isn&apos;t there?
+                <Link href="/fundraiser/arg">missing</Link>... isn&apos;t there?
               </p>
             )}
           </>

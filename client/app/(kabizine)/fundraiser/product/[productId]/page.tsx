@@ -17,7 +17,9 @@ export default function ProductDetails() {
   return (
     <div id="kz-product">
       <h1 className="kz-big-title">{product.title}</h1>
-      <img src={product.image} alt={product.title} style={{ maxWidth: 300 }} />
+      {product.image && (
+        <img src={product.image} alt={product.title} style={{ maxWidth: 300 }} />
+      )}
       <p>{product.details}</p>
       <h3>${product.cost}</h3>
       {/* TODO: hook up Givebutter checkout */}

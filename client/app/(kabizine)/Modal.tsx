@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 
-// Full screen popup with a close button (Add Product, Donation)
 export default function Modal({
   onClose,
   dark = false,
