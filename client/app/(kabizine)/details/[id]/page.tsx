@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Link from "next/link";
@@ -13,19 +14,25 @@ export default function Details() {
     client.findFundraiserById(id).then(setFundraiser);
   }, [id]);
 
-  if (!fundraiser) return <p>Loading...</p>;
+  if (!fundraiser) return <p>Loading...!</p>;
   return (
     <div id="kz-details">
       <h1 className="kz-big-title">{fundraiser.title}</h1>
       <p>{fundraiser.description}</p>
-      <h3>${fundraiser.raised} raised of ${fundraiser.goal}</h3>
+      <h3>
+        ${fundraiser.raised} raised of ${fundraiser.goal}
+      </h3>
 
       <h2>Donations</h2>
       <ul>
         {fundraiser.donations.map((d: any) => (
           <li key={d._id}>
             ${d.amount} from{" "}
-            {d.userId ? <Link href={`/profile/${d.userId}`}>{d.name}</Link> : "Anonymous"}
+            {d.userId ? (
+              <Link href={`/profile/${d.userId}`}>{d.name}</Link>
+            ) : (
+              "Anonymous"
+            )}
           </li>
         ))}
       </ul>

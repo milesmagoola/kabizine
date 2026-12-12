@@ -21,7 +21,19 @@ export default function UsersDao(db: any) {
     if (user) Object.assign(user, updates);
     return user;
   };
+  const findAllUsers = () => db.users;
+  const findUsersByRole = (role: string) =>
+    db.users.filter((user: any) => user.role === role);
+  const deleteUser = (userId: string) => {
+    const index = db.users.findIndex((user: any) => user._id === userId);
+    if (index < 0) return false;
+    db.users.splice(index, 1);
+    return true;
+  };
   return {
+    findAllUsers,
+    findUsersByRole,
+    deleteUser,
     findUserByCredentials,
     findUserByUsername,
     findUserById,

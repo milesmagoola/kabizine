@@ -8,7 +8,7 @@ const COOKIE = "kz_session";
 const PROD = process.env.NODE_ENV === "production";
 const sign = (id: string) =>
   crypto.createHmac("sha256", SECRET).update(id).digest("hex");
-const readSessionId = (req: Request): string | null => {
+export const readSessionId = (req: Request): string | null => {
   const raw = (req.headers.cookie || "")
     .split(";")
     .map((c) => c.trim())
@@ -129,6 +129,28 @@ export default function UserRoutes(app: Express, db: any) {
     res.json(withoutPassword(dao.updateUser(userId, updates)));
   };
 
+  const deleteUser = (req: Request, res: Response) => {
+    const currentUser = getCurrentUser(req);
+    const userId = req.params.userId as string;
+    if (!currentUser) {
+      res.status(401).json({ message: "Please log in again" });
+      return;
+    }
+    // users may delete their own account; admins may delete anyone
+    if (currentUser._id !== userId && currentUser.role !== "ADMIN") {
+      res.sendStatus(403);
+      return;
+    }
+    if (!dao.deleteUser(userId)) {
+      res.sendStatus(404);
+      return;
+    }
+    if (currentUser._id === userId) {
+      res.clearCookie(COOKIE, { sameSite: PROD ? "none" : "lax", secure: PROD });
+    }
+    res.sendStatus(204);
+  };
+
   const home = (req: Request, res: Response) => {
     const currentUser = getCurrentUser(req);
     const byDate = (a: any, b: any) => b.date.localeCompare(a.date);
@@ -157,6 +179,7 @@ export default function UserRoutes(app: Express, db: any) {
   app.get("/api/users/profile", profile);
   app.get("/api/users/:userId", findUserById);
   app.put("/api/users/:userId", updateUser);
+  app.delete("/api/users/:userId", deleteUser);
   app.get("/api/home", home);
   app.post("/api/newsletter", subscribe);
 }

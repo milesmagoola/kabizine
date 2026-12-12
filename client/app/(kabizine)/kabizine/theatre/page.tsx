@@ -6,7 +6,7 @@ import { useAccountContext } from "../../AccountContext";
 // The page that needs a login
 export default function Theatre() {
   const { currentUser, loaded } = useAccountContext();
-  if (!loaded) return <p>Loading...</p>;
+  if (!loaded) return <p>Loading...!</p>;
   if (!currentUser) {
     return (
       <div id="kz-theatre">

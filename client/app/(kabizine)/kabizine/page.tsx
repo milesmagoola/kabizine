@@ -4,9 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import * as client from "../client";
 
-// Library: all issues, with search + filter by medium
 export default function Library() {
-  const [issues, setIssues] = useState<any[]>([]);
+  const [issues, setIssues] = useState<Array<typeof issues | null>>([]);
   const [title, setTitle] = useState("");
   const [medium, setMedium] = useState("");
 
@@ -37,7 +36,11 @@ export default function Library() {
       </div>
       <div className="kz-card-grid">
         {issues.map((issue) => (
-          <Link key={issue._id} href={`/kabizine/${issue._id}`} className="kz-card kz-card-mint">
+          <Link
+            key={issue._id}
+            href={`/kabizine/${issue._id}`}
+            className="kz-card kz-card-mint"
+          >
             <h3>{issue.title}</h3>
             <p>{issue.subtitle}</p>
             <img src={issue.cover} alt={`${issue.title} cover`} />

@@ -1,12 +1,11 @@
 import type { Express, Request, Response } from "express";
 
 const GIVEBUTTER_API = "https://api.givebutter.com/v1";
-const API_KEY =
-  process.env.GIVEBUTTER_API_KEY ||
-  "14090|wnobyD2b9pCVCuDoF3fy2HKSIu27Cs0JlOY3pjaY";
-// The fundraiser KABIZINE features is looked up on Givebutter by this title
+// set GIVEBUTTER_API_KEY in the environment (server/.env locally, Render in production)
+const API_KEY = process.env.GIVEBUTTER_API_KEY || "";
 const FUNDRAISER_TITLE =
-  process.env.FUNDRAISER_TITLE || "Fundraiser for LGBTQ+ Refugees in South Sudan";
+  process.env.FUNDRAISER_TITLE ||
+  "Fundraiser for LGBTQ+ Refugees in South Sudan";
 
 // organizes givebutter data
 const toFundraiser = (c: any) => ({
@@ -20,7 +19,7 @@ const toFundraiser = (c: any) => ({
   url: c.url,
 });
 
-// public-safe view of a transaction (no email, phone or address)
+// public-safe view of a transaction
 const toDonation = (t: any) => ({
   _id: String(t.id),
   name: [t.first_name, t.last_name].filter(Boolean).join(" ") || "Anonymous",
@@ -31,14 +30,18 @@ const toDonation = (t: any) => ({
 export default function FundraiserRoutes(app: Express, db: any) {
   const fetchRemote = async (path: string) => {
     const response = await fetch(`${GIVEBUTTER_API}${path}`, {
-      headers: { Authorization: `Bearer ${API_KEY}`, Accept: "application/json" },
+      headers: {
+        Authorization: `Bearer ${API_KEY}`,
+        Accept: "application/json",
+      },
     });
     if (response.status === 404) return null;
-    if (!response.ok) throw new Error(`Givebutter responded ${response.status}`);
+    if (!response.ok)
+      throw new Error(`Givebutter responded ${response.status}`);
     return response.json();
   };
 
-  // follows Givebutter pagination and returns every row
+  // follows pagination and returns every row
   const fetchAll = async (path: string) => {
     const sep = path.includes("?") ? "&" : "?";
     const rows: any[] = [];
@@ -53,12 +56,15 @@ export default function FundraiserRoutes(app: Express, db: any) {
   const findCampaignByTitle = async (title: string) => {
     const wanted = title.trim().toLowerCase();
     const campaigns = await fetchAll("/campaigns");
-    return campaigns.find((c: any) => String(c.title).trim().toLowerCase() === wanted);
+    return campaigns.find(
+      (c: any) => String(c.title).trim().toLowerCase() === wanted,
+    );
   };
 
-  // fundraiser + its donations from Givebutter, plus KABIZINE's products
   const withDetails = async (campaign: any) => {
-    const transactions = await fetchAll(`/transactions?campaign_id=${campaign.id}`);
+    const transactions = await fetchAll(
+      `/transactions?campaign_id=${campaign.id}`,
+    );
     return {
       ...toFundraiser(campaign),
       donations: transactions
@@ -93,7 +99,9 @@ export default function FundraiserRoutes(app: Express, db: any) {
   });
 
   const findByTitle = handle(async (req, res) => {
-    const title = String(req.params.title || req.query.title || FUNDRAISER_TITLE);
+    const title = String(
+      req.params.title || req.query.title || FUNDRAISER_TITLE,
+    );
     const campaign = await findCampaignByTitle(title);
     if (!campaign) {
       res.sendStatus(404);
@@ -113,10 +121,14 @@ export default function FundraiserRoutes(app: Express, db: any) {
     res.json(await withDetails(remote.data ?? remote));
   });
 
-  // KABIZINE's own donation records (linked to user accounts, for profiles)
+  // My donation records - bookmark, connect to givebutter somehow
   const findDonations = (req: Request, res: Response) => {
     const { userId } = req.query;
-    res.json(userId ? db.donations.filter((d: any) => d.userId === userId) : db.donations);
+    res.json(
+      userId
+        ? db.donations.filter((d: any) => d.userId === userId)
+        : db.donations,
+    );
   };
 
   app.get("/api/fundraisers/search", searchFundraisers);

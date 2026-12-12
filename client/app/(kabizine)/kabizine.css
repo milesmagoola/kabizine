@@ -348,7 +348,7 @@ body {
   opacity: 0;
   transition: opacity 0.3s;
 }
-/* photo + color tint covering the tab while it is not hovered */
+/* photo + color tint */
 .kz-preview::before,
 .kz-preview::after {
   content: "";
@@ -387,6 +387,14 @@ body {
 .kz-preview:focus-visible .kz-preview-description {
   opacity: 1;
 }
+#kz-home > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+}
+
 #kz-home-dynamic {
   margin-top: 40px;
 }
@@ -537,4 +545,128 @@ body {
   border: 1px solid var(--dark);
   background: #d9d9d9;
   max-width: 100%;
+}
+
+/* responsive */
+img {
+  max-width: 100%;
+}
+.kz-tabs {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .kz-about-columns > div {
+    max-width: 100%;
+  }
+  .kz-polaroid-corner {
+    position: static;
+    width: min(280px, 100%);
+    margin: 24px auto 0;
+  }
+  #kz-about,
+  #kz-profile,
+  #kz-story {
+    padding-bottom: 40px;
+  }
+  .kz-form-divided {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  #kz-main {
+    padding: 0 16px 40px;
+  }
+  .kz-tab {
+    flex: 1 1 45%;
+    padding: 8px;
+  }
+  .kz-tab-panel {
+    padding: 12px;
+  }
+  .kz-modal {
+    padding: 20px;
+  }
+  .kz-donation-modal {
+    gap: 24px;
+    margin: 40px auto;
+  }
+  .kz-donation-modal .kz-polaroid {
+    width: 100%;
+  }
+
+  /* home previews */
+  #kz-previews {
+    flex-direction: column;
+    height: auto;
+  }
+  .kz-preview {
+    flex: none;
+    min-height: 140px;
+    border-right: none;
+    border-bottom: 1px solid var(--dark);
+  }
+  .kz-preview:last-child {
+    border-bottom: none;
+  }
+  .kz-preview:hover {
+    flex: none;
+  }
+  .kz-preview-description {
+    opacity: 1;
+  }
+  .kz-preview::before,
+  .kz-preview::after {
+    opacity: 0.35;
+  }
+
+  .kz-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .kz-filters,
+  .kz-reader-controls {
+    flex-wrap: wrap;
+  }
+  .kz-home-side-text,
+  .kz-home-intro {
+    max-width: 100%;
+    margin-left: 0;
+  }
+  #kz-footer {
+    padding: 24px 16px;
+  }
+  #kz-footer-right {
+    min-width: 0;
+    width: 100%;
+    align-items: flex-start;
+  }
+  .kz-footer-links {
+    align-items: flex-start;
+  }
+  .kz-donor-list {
+    text-align: left;
+  }
+}
+
+/* privacy notice */
+#kz-privacy-notice {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--cream);
+  border: 2px solid var(--dark);
+  border-radius: 12px;
+}
+#kz-privacy-notice p {
+  margin: 0;
 }

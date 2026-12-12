@@ -8,7 +8,9 @@ import ProductRoutes from "./Kabizine/Products/routes";
 const app = express();
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:3000",
+    origin: (process.env.CLIENT_URL || "http://localhost:3000")
+      .split(",")
+      .map((o) => o.trim().replace(/\/$/, "")),
     credentials: true,
   }),
 );

@@ -13,7 +13,7 @@ export default function ProductDetails() {
     client.findProductById(productId).then(setProduct);
   }, [productId]);
 
-  if (!product) return <p>Loading...</p>;
+  if (!product) return <p>Loading...!</p>;
   return (
     <div id="kz-product">
       <h1 className="kz-big-title">{product.title}</h1>

@@ -25,7 +25,7 @@ export default function Fundraiser() {
     });
   }, []);
 
-  if (!fundraiser) return <p>Loading...</p>;
+  if (!fundraiser) return <p>Loading...!</p>;
   const percent = Math.round((fundraiser.raised / fundraiser.goal) * 100);
   const [featured, ...others] = products;
   const donations = [...fundraiser.donations].reverse();
@@ -128,7 +128,7 @@ export default function Fundraiser() {
         ))}
       </div>
 
-      {currentUser?.role === "ADMIN" && (
+      {(currentUser?.role === "ADMIN" || currentUser?.role === "CREATIVE") && (
         <button
           className="kz-icon-button"
           aria-label="add product"

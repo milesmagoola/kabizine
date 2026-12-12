@@ -83,7 +83,7 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
         setCurrentUser(null);
         setError("Your session expired. Please log in again.");
       } else {
-        setError("Couldn't save your changes.");
+        setError("Couldn't save your changes, sorry!");
       }
     }
   };
@@ -191,23 +191,28 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
         {tab === "settings" && isMine && (
           <div className="kz-form-columns">
             <div className="kz-form">
-              <label>Username</label>
+              <label htmlFor="kz-settings-username">Username</label>
               <input
+                id="kz-settings-username"
+                placeholder="username"
                 value={settings.username}
                 onChange={(e) =>
                   setSettings({ ...settings, username: e.target.value })
                 }
               />
-              <label>Password</label>
+              <label htmlFor="kz-settings-password">New password</label>
               <input
+                id="kz-settings-password"
+                placeholder="leave blank to keep current"
                 type="password"
                 value={settings.password}
                 onChange={(e) =>
                   setSettings({ ...settings, password: e.target.value })
                 }
               />
-              <label>Photo (image address)</label>
+              <label htmlFor="kz-settings-photo">Photo (image address)</label>
               <input
+                id="kz-settings-photo"
                 type="url"
                 placeholder="https://..."
                 value={settings.favoriteImage}
