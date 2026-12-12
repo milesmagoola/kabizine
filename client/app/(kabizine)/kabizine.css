@@ -1,5 +1,4 @@
-/*css*/
-/* ---------- colors + font ---------- */
+/* gloabl */
 #kz-kabizine {
   --pink: #ffd6e0;
   --orange: #f66b26;
@@ -36,7 +35,7 @@ body {
   margin: 0 auto;
 }
 
-/* ---------- type ---------- */
+/* type */
 .kz-big-title {
   font-weight: 800;
   font-size: clamp(3rem, 12vw, 8rem);
@@ -60,7 +59,7 @@ body {
   color: #b00020;
 }
 
-/* ---------- inputs + buttons ---------- */
+/* inputs & buttons */
 #kz-kabizine input,
 #kz-kabizine textarea,
 #kz-kabizine select {
@@ -90,7 +89,7 @@ body {
   font-size: 1.2rem;
 }
 
-/* ---------- header + menu ---------- */
+/* header & menu */
 #kz-navbar {
   background: var(--orange);
   height: 52px;
@@ -126,7 +125,7 @@ body {
   text-decoration: none;
 }
 
-/* ---------- footer ---------- */
+/* footer */
 #kz-footer {
   background: var(--orange);
   color: white;
@@ -163,7 +162,7 @@ body {
   align-self: flex-start;
 }
 
-/* ---------- file menu ---------- */
+/* file menu */
 .kz-tabs {
   display: flex;
   gap: 4px;
@@ -203,7 +202,7 @@ body {
   padding-bottom: 140px;
 }
 
-/* ---------- polaroid ---------- */
+/* poloroid */
 .kz-polaroid {
   background: white;
   border: 1px solid var(--dark);
@@ -221,7 +220,7 @@ body {
   margin: 10px 0 0;
 }
 
-/* ---------- modal ---------- */
+/* modal */
 .kz-modal {
   position: fixed;
   inset: 0;
@@ -266,7 +265,7 @@ body {
   width: 280px;
 }
 
-/* ---------- forms ---------- */
+/* forms */
 .kz-form {
   display: flex;
   flex-direction: column;
@@ -293,7 +292,7 @@ body {
   padding-top: 20px;
 }
 
-/* ---------- home ---------- */
+/* home */
 .kz-home-side-text {
   margin: 40px 0 0 auto;
   max-width: 300px;
@@ -301,6 +300,10 @@ body {
 }
 .kz-home-title {
   margin: 0;
+}
+.kz-home-img {
+  width: 10px;
+  align-self: center;
 }
 .kz-home-title span {
   color: var(--orange);
@@ -317,32 +320,78 @@ body {
   border: 2px solid var(--dark);
 }
 .kz-preview {
+  position: relative;
   flex: 1;
+  min-width: 0;
   transition: flex 0.3s;
   overflow: hidden;
   border-right: 1px solid var(--dark);
+  background: var(--mint);
+  outline: none;
 }
-.kz-preview h4 {
+.kz-preview:last-child {
+  border-right: none;
+}
+.kz-preview h2 {
+  position: relative;
+  z-index: 2;
   margin: 0;
   padding: 8px;
+  font-size: 1rem;
+  color: var(--cream);
+  transition: color 0.3s;
 }
-.kz-preview-box {
-  background: var(--mint);
-  height: 100%;
-  padding: 16px;
-  display: none;
+.kz-preview-description {
+  position: relative;
+  z-index: 1;
+  padding: 8px 16px;
+  opacity: 0;
+  transition: opacity 0.3s;
 }
-.kz-preview-open {
+/* photo + color tint covering the tab while it is not hovered */
+.kz-preview::before,
+.kz-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.kz-preview::before {
+  background: var(--preview-image) center / cover no-repeat;
+}
+.kz-preview::after {
+  background: var(--preview-tint);
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+}
+.kz-preview h2 {
+  z-index: 4;
+}
+.kz-preview:hover,
+.kz-preview:focus-visible {
   flex: 2;
 }
-.kz-preview-open .kz-preview-box {
-  display: block;
+.kz-preview:hover::before,
+.kz-preview:hover::after,
+.kz-preview:focus-visible::before,
+.kz-preview:focus-visible::after {
+  opacity: 0;
+}
+.kz-preview:hover h2,
+.kz-preview:focus-visible h2 {
+  color: var(--dark);
+}
+.kz-preview:hover .kz-preview-description,
+.kz-preview:focus-visible .kz-preview-description {
+  opacity: 1;
 }
 #kz-home-dynamic {
   margin-top: 40px;
 }
 
-/* ---------- cards ---------- */
+/* cards */
 .kz-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -378,7 +427,7 @@ body {
   margin: 16px 0;
 }
 
-/* ---------- fundraiser ---------- */
+/* fundraiser */
 .kz-fundraiser-top {
   display: flex;
   gap: 40px;
@@ -426,7 +475,7 @@ body {
   font-size: 3rem;
 }
 
-/* ---------- garden ---------- */
+/* garden */
 .kz-garden {
   display: flex;
   flex-wrap: wrap;
@@ -447,7 +496,7 @@ body {
   transform: scale(1.4);
 }
 
-/* ---------- reader ---------- */
+/* reader */
 .kz-reader-page {
   display: block;
   margin: 0 auto;
@@ -462,7 +511,7 @@ body {
   gap: 16px;
 }
 
-/* ---------- profile ---------- */
+/* profile */
 .kz-badges {
   display: flex;
   flex-wrap: wrap;

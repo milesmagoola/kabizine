@@ -1,5 +1,5 @@
 "use client";
-// finished!
+// 100% done!
 
 import { Suspense, useState } from "react";
 import Tabs from "../Tabs";
@@ -12,29 +12,31 @@ const TABS = [
     id: "studio",
     label: "STUDIO KABILITO",
     description: STUDIO_TEXT,
-    photo: `/images/about-studio.jpg`,
-    photo_caption: "Photo of STUDIO KABILITO",
+    photo: `/images/Line_Up_-_Full_Illustration_1.jpg`,
+    photo_caption:
+      "An old photo of the original KABIZINE collective. Things have changed since those days...",
   },
   {
     id: "mk",
     label: "MK",
     description: MK_TEXT,
     photo: `/images/about-mk.jpg`,
-    photo_caption: "Photo of MK",
+    photo_caption:
+      "MK at an art market! They usually mask, just took it off for the photo.",
   },
   {
     id: "process",
     label: "PROCESS DOC",
     description: PROCESS_TEXT,
-    photo: `/images/about-process.jpg`,
-    photo_caption: "Photo of process documentation",
+    photo: `/images/about-process.png`,
+    photo_caption: "MK's laptop wallpaper: a STUDIO KABILITO themed moodboard.",
   },
   {
     id: "privacy",
     label: "PRIVACY POLICY",
     description: PRIVACY_TEXT,
-    photo: `/images/about-privacy.jpg`,
-    photo_caption: "Photo of privacy policy",
+    photo: `/images/about-privacy.png`,
+    photo_caption: "Always read privacy policies! Use your digital rights!!",
   },
 ];
 
@@ -50,7 +52,7 @@ function AboutContent() {
       <div className="kz-tab-panel">
         <p>{copy}</p>
       </div>
-      <div className="kz-polaroid-photo">
+      <div className="kz-polaroid-corner">
         <Polaroid
           image={TABS.find((t) => t.id === tab)?.photo || ""}
           caption={TABS.find((t) => t.id === tab)?.photo_caption || ""}
@@ -63,7 +65,7 @@ function AboutContent() {
 
 export default function About() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div>Loading...!</div>}>
       <AboutContent />
     </Suspense>
   );

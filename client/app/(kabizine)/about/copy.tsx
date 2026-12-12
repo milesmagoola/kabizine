@@ -1,4 +1,5 @@
 "use client";
+// 100% done!
 
 const STUDIO_TEXT = `STUDIO KABILITO is a design and development studio founded by MK, a passionate designer and developer with a vision to create meaningful digital experiences. With a focus on user-centered design and innovative solutions, STUDIO KABILITO has worked on various projects ranging from web applications to mobile apps, helping clients bring their ideas to life. The studio is committed to delivering high-quality work that not only meets but exceeds client expectations.`;
 

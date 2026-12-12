@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Link from "next/link";
@@ -5,7 +6,6 @@ import { useEffect, useState } from "react";
 import { useAccountContext } from "../AccountContext";
 import Tabs from "../Tabs";
 import Polaroid from "../Polaroid";
-import DrawingCanvas from "./DrawingCanvas";
 import * as client from "../client";
 
 const BADGES = [
@@ -36,7 +36,11 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
       setUser(u);
       setSettings({ username: u.username, password: "" });
       setDonations(await client.findDonations({ userId: u._id }));
-      setCauses(await Promise.all(u.causes.map((title: string) => client.findFundraiserByTitle(title))));
+      setCauses(
+        await Promise.all(
+          u.causes.map((title: string) => client.findFundraiserByTitle(title)),
+        ),
+      );
     };
     load();
   }, [loaded, currentUser, profileId, isMine]);
@@ -64,7 +68,12 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
   }
 
   const tabs = [
-    { id: "me", label: isMine ? `HEY ${user.username.toUpperCase()}!!` : user.username.toUpperCase() },
+    {
+      id: "me",
+      label: isMine
+        ? `HEY ${user.username.toUpperCase()}!!`
+        : user.username.toUpperCase(),
+    },
     { id: "contributions", label: "CONTRIBUTIONS" },
     ...(isMine ? [{ id: "settings", label: "SETTINGS" }] : []),
   ];
@@ -79,8 +88,18 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
             <p>{isMine ? "My" : `${user.username}'s`} badges of honor:</p>
             <div className="kz-badges">
               {BADGES.map((b) => (
-                <div key={b.id} className={user.badges.includes(b.id) ? "kz-badge" : "kz-badge kz-badge-locked"}>
-                  <div className="kz-badge-icon" style={{ background: user.favoriteColor }} />
+                <div
+                  key={b.id}
+                  className={
+                    user.badges.includes(b.id)
+                      ? "kz-badge"
+                      : "kz-badge kz-badge-locked"
+                  }
+                >
+                  <div
+                    className="kz-badge-icon"
+                    style={{ background: user.favoriteColor }}
+                  />
                   <strong>{b.id}</strong>
                   <small>{b.text}</small>
                 </div>
@@ -89,14 +108,24 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
             <p>Causes {isMine ? "I" : "they"} support:</p>
             {causes.map((c) => (
               <div key={c.id}>
-                <h3><Link href={`/details/${c.id}`}>{c.title}</Link></h3>
-                <p><em>{c.description}</em></p>
+                <h3>
+                  <Link href={`/details/${c.id}`}>{c.title}</Link>
+                </h3>
+                <p>
+                  <em>{c.description}</em>
+                </p>
               </div>
             ))}
             <div className="kz-polaroid-corner">
               <Polaroid
                 image={user.favoriteImage}
-                caption={<>{isMine ? "It's you!" : user.username}<br /><Link href="/village">VISIT THE GARDEN</Link></>}
+                caption={
+                  <>
+                    {isMine ? "It's you!" : user.username}
+                    <br />
+                    <Link href="/village">VISIT THE GARDEN</Link>
+                  </>
+                }
               />
             </div>
           </>
@@ -106,11 +135,15 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
           <>
             {donations.length === 0 && <p>No donations yet.</p>}
             {donations.map((d) => (
-              <p key={d._id}>Thank you for donating ${d.amount} to the fundraiser!</p>
+              <p key={d._id}>
+                Thank you for donating ${d.amount} to the fundraiser!
+              </p>
             ))}
-            {/* TODO: only show for people who donated enough */}
             {isMine && donations.length > 0 && (
-              <p>The word you seek is <Link href="/fundraiser/arg">xyz</Link>.</p>
+              <p>
+                There&apos;s somebody{" "}
+                <Link href="/fundraiser/arg">missing</Link>, isn&apos;t there?
+              </p>
             )}
           </>
         )}
@@ -119,15 +152,22 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
           <div className="kz-form-columns">
             <div className="kz-form">
               <label>Username</label>
-              <input value={settings.username} onChange={(e) => setSettings({ ...settings, username: e.target.value })} />
+              <input
+                value={settings.username}
+                onChange={(e) =>
+                  setSettings({ ...settings, username: e.target.value })
+                }
+              />
               <label>Password</label>
-              <input type="password" value={settings.password} onChange={(e) => setSettings({ ...settings, password: e.target.value })} />
+              <input
+                type="password"
+                value={settings.password}
+                onChange={(e) =>
+                  setSettings({ ...settings, password: e.target.value })
+                }
+              />
               <button onClick={save}>Save</button>
               <button onClick={signout}>Sign out</button>
-            </div>
-            <div>
-              <DrawingCanvas />
-              <p>Draw yourself!</p>
             </div>
           </div>
         )}

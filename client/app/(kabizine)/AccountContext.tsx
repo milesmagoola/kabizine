@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import {
@@ -12,7 +13,7 @@ import * as client from "./client";
 type AccountContextValue = {
   currentUser: any | null;
   setCurrentUser: (user: any | null) => void;
-  loaded: boolean; // false until we've asked the server who is logged in
+  loaded: boolean;
 };
 
 const AccountContext = createContext<AccountContextValue | null>(null);
