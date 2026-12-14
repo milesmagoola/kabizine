@@ -479,8 +479,11 @@ body {
   flex: 2;
   min-width: 280px;
 }
-.kz-donate-card {
+.kz-fundraiser-side {
   flex: 1;
+  min-width: 280px;
+}
+.kz-donate-card {
   min-width: 280px;
   background: var(--mint);
   border: 1px solid var(--dark);
@@ -511,7 +514,10 @@ body {
   list-style: none;
   padding: 0;
   text-align: right;
-  opacity: 0.7;
+  margin-top: 24px;
+}
+.kz-donor-list li {
+  margin: 10px 0;
 }
 .kz-garden-title {
   font-size: 3rem;

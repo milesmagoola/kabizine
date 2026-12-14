@@ -55,8 +55,27 @@ export default function Fundraiser() {
             <Link href={`/details/${fundraiser.id}`}>Fundraiser details</Link> |{" "}
             <Link href="/search">Search fundraisers</Link>
           </p>
+          {/* featured product */}
+          {featured && (
+            <div className="kz-card kz-card-green">
+              <div>
+                <h3>{featured.title}</h3>
+                <p>
+                  <em>{featured.details}</em>
+                </p>
+                <Link
+                  className="kz-button"
+                  href={`/fundraiser/product/${featured._id}`}
+                >
+                  Learn more
+                </Link>
+              </div>
+              {featured.image && <img src={featured.image} alt={featured.title} />}
+            </div>
+          )}
         </div>
 
+        <div className="kz-fundraiser-side">
         <div className="kz-donate-card">
           <div
             className="kz-progress"
@@ -88,34 +107,19 @@ export default function Fundraiser() {
           >
             Share
           </button>
-          <ul className="kz-donor-list">
-            {donations.map((d: any) => (
-              <li key={d._id}>
-                {d.name ? `Donation from ${d.name}` : "Anonymous Donation"}
-              </li>
-            ))}
-          </ul>
+        </div>
+        <ul className="kz-donor-list">
+          {donations.slice(0, 10).map((d: any, i: number, arr: any[]) => (
+            <li
+              key={d._id}
+              style={{ opacity: 1 - (i / arr.length) * 0.95 }}
+            >
+              {d.name ? `Donation from ${d.name}` : "Anonymous Donation"}
+            </li>
+          ))}
+        </ul>
         </div>
       </div>
-
-      {/* featured product */}
-      {featured && (
-        <div className="kz-card kz-card-green">
-          <div>
-            <h3>{featured.title}</h3>
-            <p>
-              <em>{featured.details}</em>
-            </p>
-            <Link
-              className="kz-button"
-              href={`/fundraiser/product/${featured._id}`}
-            >
-              Learn more
-            </Link>
-          </div>
-          {featured.image && <img src={featured.image} alt={featured.title} />}
-        </div>
-      )}
 
       {/* other products */}
       <div className="kz-card-grid">
