@@ -65,7 +65,7 @@ export default function Home() {
           activism a lil fun. Come as you are!
         </p>
       )}
-      <img src="/images/Kabizine_Wordmark_Temp.png" alt="KABIZINE Logo" />
+      <img src="/images/KABIZINE_LOGO_final.png" alt="KABIZINE Logo" />
       <p className="kz-home-side-text-2">
         Learn more about perspectives, issues, and stories relevant to the Black
         LGBTQ+ community, support Black creatives and our allies, and take

@@ -37,13 +37,16 @@ body {
 
 /* type */
 .kz-big-title {
-  font-weight: 800;
-  font-size: clamp(3rem, 12vw, 8rem);
+  font-family: var(--font-instrument-serif), serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.01em;
   line-height: 1;
+  text-transform: uppercase;
   margin: 40px 0 24px;
 }
 .kz-serif {
-  font-family: var(--font-eb-garamond), serif;
+  font-family: var(--font-instrument-serif), serif;
   font-weight: 400;
 }
 .kz-center {
@@ -53,7 +56,8 @@ body {
 #kz-kabizine h2,
 #kz-kabizine h3,
 #kz-kabizine h4 {
-  font-weight: 700;
+  font-family: var(--font-instrument-serif), serif;
+  font-weight: 400;
 }
 .kz-error {
   color: #b00020;
@@ -165,48 +169,77 @@ body {
 /* file menu */
 .kz-tabs {
   display: flex;
-  gap: 4px;
+  align-items: flex-end;
+  gap: 12px;
+  padding-left: 26px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 1;
 }
 .kz-tab {
-  flex: 1;
-  background: none !important;
-  border: none !important;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 265px;
+  white-space: nowrap;
+  background: white !important;
+  border: 1px solid var(--dark) !important;
+  border-bottom: none !important;
+  border-radius: 20px 20px 0 0 !important;
   font-weight: 700 !important;
   text-transform: uppercase;
-  padding: 10px;
+  text-align: left;
+  padding: 14px 16px 6px !important;
+  height: 52px;
 }
 .kz-tab-active {
   background: var(--dark) !important;
   color: white !important;
-  border-radius: 14px 14px 0 0 !important;
+  height: 62px;
+}
+.kz-tab-active::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: -2px;
+  height: 3px;
+  background: white;
 }
 .kz-tab-panel {
   position: relative;
   background: white;
-  border: 2px solid var(--dark);
-  padding: 12px 16px 24px;
-  min-height: 280px;
+  border: 1px solid var(--dark);
+  border-radius: 0;
+  padding: 44px 44px 48px;
+  min-height: 260px;
+}
+.kz-tab-panel > p,
+.kz-tab-panel > div:not(.kz-polaroid-corner) {
+  max-width: 55%;
 }
 .kz-about-columns > div {
   max-width: 55%;
 }
 .kz-polaroid-corner {
   position: absolute;
-  right: 30px;
-  bottom: -120px;
-  width: 280px;
+  right: 56px;
+  top: 165px;
+  width: min(400px, 32%);
+  z-index: 2;
 }
 #kz-about,
 #kz-profile,
 #kz-story {
-  padding-bottom: 140px;
+  padding-bottom: 560px;
 }
 
 /* poloroid */
 .kz-polaroid {
   background: white;
   border: 1px solid var(--dark);
-  padding: 14px;
+  padding: 9% 9% 0;
+  box-shadow: none;
 }
 .kz-polaroid img,
 .kz-polaroid-empty {
@@ -218,6 +251,7 @@ body {
 }
 .kz-polaroid p {
   margin: 10px 0 0;
+  min-height: 5em;
 }
 
 /* modal */
@@ -551,12 +585,13 @@ body {
 img {
   max-width: 100%;
 }
-.kz-tabs {
-  flex-wrap: wrap;
-}
 
 @media (max-width: 900px) {
   .kz-about-columns > div {
+    max-width: 100%;
+  }
+  .kz-tab-panel > p,
+  .kz-tab-panel > div:not(.kz-polaroid-corner) {
     max-width: 100%;
   }
   .kz-polaroid-corner {
@@ -579,12 +614,16 @@ img {
   #kz-main {
     padding: 0 16px 40px;
   }
+  .kz-tabs {
+    padding-left: 0;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
   .kz-tab {
     flex: 1 1 45%;
-    padding: 8px;
   }
   .kz-tab-panel {
-    padding: 12px;
+    padding: 20px 16px;
   }
   .kz-modal {
     padding: 20px;

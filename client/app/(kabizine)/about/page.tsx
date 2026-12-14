@@ -51,13 +51,13 @@ function AboutContent() {
       <Tabs tabs={TABS} active={tab} onChange={setTab} />
       <div className="kz-tab-panel">
         <p>{copy}</p>
-      </div>
-      <div className="kz-polaroid-corner">
-        <Polaroid
-          image={TABS.find((t) => t.id === tab)?.photo || ""}
-          caption={TABS.find((t) => t.id === tab)?.photo_caption || ""}
-          tilt={-5}
-        />
+        <div className="kz-polaroid-corner">
+          <Polaroid
+            image={TABS.find((t) => t.id === tab)?.photo || ""}
+            caption={TABS.find((t) => t.id === tab)?.photo_caption || ""}
+            tilt={5}
+          />
+        </div>
       </div>
     </div>
   );

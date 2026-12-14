@@ -11,6 +11,8 @@ import * as client from "../client";
 
 const DONATE_LINK = "https://givebutter.com/lgbtqsouthsudan";
 
+const TOTAL_FRAMES = 10;
+
 export default function Fundraiser() {
   const { currentUser } = useAccountContext();
   const [fundraiser, setFundraiser] = useState<any>(null);
@@ -27,12 +29,22 @@ export default function Fundraiser() {
 
   if (!fundraiser) return <p>Loading...!</p>;
   const percent = Math.round((fundraiser.raised / fundraiser.goal) * 100);
+  // One frame per 10% funded: 0-9% -> frame 1, 10% -> 2, ... 90%+ -> 10
+  const frame =
+    Math.min(Math.max(Math.floor(percent / 10), 0), TOTAL_FRAMES - 1) + 1;
   const [featured, ...others] = products;
   const donations = [...fundraiser.donations].reverse();
 
   return (
     <div id="kz-fundraiser">
-      <h1 className="kz-big-title">FUNDRAISER</h1>
+      <h1 className="kz-big-title">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`/images/Fundraiser_Animation/Untitled_Artwork-${frame}.png`}
+          alt="Fundraiser"
+          style={{ maxWidth: "100%", height: "auto" }}
+        />
+      </h1>
 
       <div className="kz-fundraiser-top">
         <div>

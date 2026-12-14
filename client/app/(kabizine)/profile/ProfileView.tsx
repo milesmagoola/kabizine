@@ -166,6 +166,7 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
                     <Link href="/village">VISIT THE GARDEN</Link>*/}
                   </>
                 }
+                tilt={5}
               />
             </div>
           </>
@@ -185,6 +186,12 @@ export default function ProfileView({ profileId }: { profileId?: string }) {
                 <Link href="/fundraiser/arg">missing</Link>... isn&apos;t there?
               </p>
             )}
+            <div className="kz-polaroid-corner">
+              <Polaroid
+                caption={<Link href="/kabizine">Read Issue 02!</Link>}
+                tilt={5}
+              />
+            </div>
           </>
         )}
 
